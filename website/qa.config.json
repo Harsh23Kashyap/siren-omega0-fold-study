@@ -1,0 +1,19 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["siren-omega0-prefs"],
+  "steps": [
+    {"name": "select cell", "actions": [{"click": "[data-case=cell]"}], "expect": [{"text": ["#case-title", "^cell"]}, {"text": ["#case-r", "0\\.60"]}, {"text": ["#legend", "39\\.04 dB"]}]},
+    {"name": "keyboard select brick", "actions": [{"focus": "[data-case=brick]"}, {"press": "Enter"}], "expect": [{"text": ["#case-title", "^brick"]}, {"text": ["#case-r", "0\\.04"]}]},
+    {"name": "compare brick with gravel", "actions": [{"select": ["#compare", "gravel"]}], "expect": [{"visible": "#compare-table"}, {"text": ["#compare-table", "63\\.59"]}, {"text": ["#compare-table", "57\\.38"]}]},
+    {"name": "select astronaut shows the mechanism check", "actions": [{"click": "[data-case=astronaut]"}], "expect": [{"text": ["#legend", "42\\.34 dB"]}, {"count": ["#chart polyline", 4]}]},
+    {"name": "play then pause", "actions": [{"click": "#play"}, {"wait": 600}, {"click": "#play"}], "expect": [{"text": ["#playstate", "Paused at step"]}]},
+    {"name": "open methods", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"count": ["#chart polyline", 3]}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "[data-case=chelsea]"}, {"select": ["#compare", "cell"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

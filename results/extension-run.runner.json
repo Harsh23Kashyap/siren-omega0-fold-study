@@ -1,0 +1,31 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "failure_kept": false,
+ "outputs": [
+  "results/extension/siren-astronaut-s0.json",
+  "results/extension/siren_folded-astronaut-s0.json",
+  "results/extension/relu_pe-astronaut-s0.json",
+  "results/extension/siren-brick-s0.json",
+  "results/extension/siren_folded-brick-s0.json",
+  "results/extension/relu_pe-brick-s0.json",
+  "results/extension/siren-cell-s0.json",
+  "results/extension/siren_folded-cell-s0.json",
+  "results/extension/relu_pe-cell-s0.json",
+  "results/extension/siren-chelsea-s0.json",
+  "results/extension/siren_folded-chelsea-s0.json",
+  "results/extension/relu_pe-chelsea-s0.json",
+  "results/extension/siren-coffee-s0.json",
+  "results/extension/siren_folded-coffee-s0.json",
+  "results/extension/relu_pe-coffee-s0.json",
+  "results/extension/siren-grass-s0.json",
+  "results/extension/siren_folded-grass-s0.json",
+  "results/extension/relu_pe-grass-s0.json",
+  "results/extension/siren-gravel-s0.json",
+  "results/extension/siren_folded-gravel-s0.json",
+  "results/extension/relu_pe-gravel-s0.json",
+  "results/extension/siren_folded_x30-astronaut-s0.json",
+  "results/extension/summary.json"
+ ],
+ "finished_at": "2026-12-02T02:52:07"
+}

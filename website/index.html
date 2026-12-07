@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>SIREN and its factor of 30: an independent study</title>
+  <meta name="description" content="How much of SIREN's early lead over ReLU P.E. is left when the factor omega_0 moves into the stored weights">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The page needs its data file, data.json, next to it.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <div class="first">
+        <section class="lede" aria-labelledby="title">
+          <p class="kicker">An independent study of SIREN (Sitzmann, Martel, Bergman, Lindell and Wetzstein, NeurIPS 2020)</p>
+          <h1 id="title">How much of SIREN's early lead comes from its factor of 30?</h1>
+          <p>SIREN is a network for fitting signals such as images, and each of its layers computes sin(30 × (Wx + b)). In the paper's Figure 1 every network trains with Adam at learning rate 1e-4, and SIREN is far ahead of the ReLU networks by step 500.</p>
+          <p>The factor sits in the forward pass, so an Adam step on SIREN's stored weights moves its sine layers 30 times as far as the same step would move them without it. We moved the factor into the stored weights. The network starts as the same function, and each step after that is 30 times smaller in effect.</p>
+          <div class="result">
+            <h2>Our result: 7 images, 128 by 128, 500 steps</h2>
+            <p class="big">The folded SIREN kept a mean of <span class="fig">0.144</span> of its gap over ReLU P.E.</p>
+            <p>That is the mean over 7 of 7 images, with a 95 percent interval of <span class="fig">-0.054</span> to <span class="fig">0.342</span>. The protocol, written before the run, predicted that less than half would be kept, and the result supports that call.</p>
+            <p>In the control, the standard SIREN beat ReLU P.E. on 7 of 7 images, by <span class="fig">16.64</span> to <span class="fig">39.73</span> dB.</p>
+          </div>
+          <p><a class="action" href="#viewer">Inspect the 7 images</a></p>
+          <h2 class="holds-title">What this page holds</h2>
+          <dl class="holds">
+            <dt>Replicated</dt>
+            <dd>Figure 1's SIREN against ReLU P.E. comparison, on one CC0 image at 256 by 256 for 500 steps.</dd>
+            <dt>Extended and measured</dt>
+            <dd>The same comparison with omega_0 folded into the weights, on 7 other images at 128 by 128: 22 fits, checked by a separate validator and a clean rerun.</dd>
+            <dt>The case viewer</dt>
+            <dd>Pick one of the 7 images, read its saved PSNR record, compare it with a second image and download a record that website/tools/check_export.py accepts.</dd>
+          </dl>
+        </section>
+
+        <section id="viewer" class="viewer" aria-labelledby="viewer-title" tabindex="-1">
+          <h2 id="viewer-title">Case viewer: step-500 record of each image</h2>
+          <p class="note">Each rule runs from ReLU P.E. at 0 to SIREN at 1. The rose tick is the folded SIREN and the dashed mark is 0.5.</p>
+          <div id="cases" class="cases" role="group" aria-label="Cohort images"></div>
+          <div class="case-panel">
+            <h3 id="case-title">Selected image</h3>
+            <p class="axis-title" id="chart-caption">PSNR in dB at each saved checkpoint, Adam steps along the bottom</p>
+            <div class="chart-box"><svg id="chart" viewBox="0 0 640 300" role="img" aria-labelledby="chart-caption"></svg></div>
+            <ul id="legend" class="legend"></ul>
+            <p id="case-r" class="case-r"></p>
+            <div class="controls">
+              <button id="play" type="button">Play the 500 steps</button>
+              <p id="playstate" class="playstate" aria-live="polite">Full record shown</p>
+            </div>
+            <div class="controls">
+              <label for="compare">Compare with</label>
+              <select id="compare"></select>
+              <button id="export" type="button" class="secondary">Download case record</button>
+            </div>
+            <div id="compare-box" class="scroll-region" role="region" aria-label="Comparison of two images" tabindex="0" hidden>
+              <table id="compare-table"></table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="halves">
+      <section class="half" aria-labelledby="paper-title">
+        <h2 id="paper-title">The paper: SIREN, NeurIPS 2020</h2>
+        <p><strong>What it set out to do.</strong> A network that maps a coordinate to a value, such as a pixel position to its intensity, can store an image, an audio clip, a video or a 3D shape as a continuous function. The paper argues that with ReLU activations such networks miss fine detail and represent derivatives poorly, and proposes sine activations instead.</p>
+        <p><strong>The method in plain terms.</strong> Each layer computes sin(30 × (Wx + b)). The factor, called omega_0, makes the first layer's sines span many periods across the input, and the weights are drawn from a range chosen so the activations keep the same spread from layer to layer. In Figure 1 the authors fit a photograph and plot PSNR against training iterations for SIREN and four ReLU or Tanh baselines, all trained with Adam at learning rate 1e-4.</p>
+        <h3>What the paper's supplement says about omega_0</h3>
+        <div class="claim" data-claim="C12"></div>
+        <h3>Reproduction: camera image, 256 by 256, seed 0, 500 steps</h3>
+        <div class="claim" data-claim="C8"></div>
+        <p><strong>How close we came.</strong> SIREN led ReLU P.E. as it does in Figure 1, and the gap fell inside the tolerance we wrote down before the run. Only these two of the paper's five networks were run. We do not compare absolute PSNR with the paper, because scikit-image no longer ships the paper's photograph and this run fits its replacement.</p>
+        <details>
+          <summary>Reproduction details</summary>
+          <p>The model and fit scripts were edited while the baseline SIREN run was in progress. Reading the edit shows the SIREN path unchanged, but the version that run used was not hashed. The extension and its rerun ran from sealed files.</p>
+        </details>
+      </section>
+
+      <section class="half" aria-labelledby="ours-title">
+        <h2 id="ours-title">Our extension: 7 images, 128 by 128, seed 0, 500 steps, learning rate 1e-4</h2>
+        <p><strong>What we changed.</strong> Adam moves each stored weight by about the learning rate per step, whatever the scale of its gradient. SIREN's sine layers store W but compute sin(30 × (Wx + b)), so a step of that size in W moves 30W, the quantity inside the sine, 30 times as far. The folded SIREN stores 30W and 30b directly. It starts as the same function, and each step moves it 30 times less.</p>
+        <div class="claim" data-claim="C1"></div>
+        <div class="claim" data-claim="C2"></div>
+        <div class="claim" data-claim="C4"></div>
+        <div class="claim" data-claim="C5"></div>
+        <div class="claim" data-claim="C7"></div>
+        <h3>Mechanism check: astronaut only, sine layers at 30 times 1e-4</h3>
+        <div class="claim" data-claim="C6"></div>
+      </section>
+      </div>
+
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Details</h2>
+        <details id="app-help">
+          <summary>How the case viewer works</summary>
+          <p>Each row is one cohort image. Its rule runs from ReLU P.E. at 0 to SIREN at 1, both at step 500, and the tick marks the folded SIREN, so the tick's position is the kept share r = (folded SIREN minus ReLU P.E.) / (SIREN minus ReLU P.E.). The viewer opens on coffee, the image whose r is closest to the cohort mean.</p>
+          <p>The chart draws the selected image's saved PSNR checkpoints. Play draws them in order and stops at step 500; it pauses when the tab is hidden, and with reduced motion the full record is drawn at once. The download holds the selected image's step-500 values, r, the data file's sha256 and the claim ids. The checker, website/tools/check_export.py, accepts it only if every value matches the site's data and r matches its three PSNR values.</p>
+        </details>
+        <details id="methods">
+          <summary>Methods and limits of the 7-image extension</summary>
+          <div class="claim" data-claim="C11"></div>
+          <p>PSNR is computed as in the upstream code: the prediction is clipped to [0, 1] and the data range is 1. The 7 images are scikit-image images picked by a fixed rule: CC0 or public domain in the docstring, alphabetical order, camera removed. The independent unit is the image.</p>
+          <p>The folded arm removes the factor from every sine layer, the first one included, so it does not separate the first-layer frequency factor from the hidden-layer factor that the supplement describes as a training speed-up.</p>
+          <p>ReLU P.E. was not tuned. In the Figure 1 plot RBF-ReLU sits above ReLU P.E. at 500 iterations, so ReLU P.E. is not the strongest 500-step baseline.</p>
+        </details>
+        <details id="evidence">
+          <summary>Evidence: validation and clean rerun of the 22 extension fits</summary>
+          <div class="claim" data-claim="C9"></div>
+          <div class="claim" data-claim="C10"></div>
+          <p>The validator worked from the stored PSNR values. The fit files hold no predictions, so PSNR was not recomputed from pixels. Files: results/extension/summary.json, results/extension-validation.json, results/rerun.json, validate/validate_extension.py.</p>
+        </details>
+        <details id="unrun">
+          <summary>Not run</summary>
+          <div class="claim" data-claim="C13"></div>
+        </details>
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: <a href="https://arxiv.org/abs/2006.09661">Implicit Neural Representations with Periodic Activation Functions, on arXiv</a>, and the <a href="https://proceedings.neurips.cc/paper_files/paper/2020/hash/53c04118df112c13a8c34b38343b9c10-Abstract.html">NeurIPS proceedings page</a>.</li>
+            <li>Code: <a href="https://github.com/vsitzmann/siren">vsitzmann/siren</a>, MIT license, read at commit 4df34ba. Our src/inr.py reimplements its image-fitting path; the MIT notice is in THIRD_PARTY_NOTICES.md.</li>
+            <li>Images: the scikit-image data module, using only images whose docstring says CC0 or public domain. scikit-image itself is BSD-3-Clause.</li>
+            <li>Design review: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+            <li>Fonts: Sukhumvit Set and PT Mono from the visitor's system; none are bundled. Built with Vite (MIT) and TypeScript (Apache-2.0).</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Implicit Neural Representations with Periodic Activation Functions (SIREN); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

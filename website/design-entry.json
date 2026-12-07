@@ -1,0 +1,9 @@
+{
+ "slug": "siren-omega0-fold-study",
+ "institution": "Stanford",
+ "area": "neural fields: implicit neural representations with sine activations",
+ "accent": "#a86464",
+ "type_pairing": "Sukhumvit Set headings and text / PT Mono step counts and dB figures",
+ "archetype": "test-strip split: question, paper result and our result beside one saved image's 500-step PSNR record",
+ "signature": "kept-share rule: each image's folded SIREN tick placed on a rule from ReLU P.E. at 0 to SIREN at 1 (step 500), with the 0.5 call line"
+}

@@ -1,0 +1,42 @@
+{
+ "out_dir": "results/rerun-1",
+ "started": "2026-12-02T03:00:53+0530",
+ "finished": "2026-12-02T03:18:02+0530",
+ "interpreter": "environment/.venv/bin/python",
+ "interpreter_flags": "-B",
+ "dont_write_bytecode": true,
+ "env": {
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONPYCACHEPREFIX": "results/rerun-1/nocache/pycache",
+  "XDG_CACHE_HOME": "results/rerun-1/nocache/xdg",
+  "TORCH_HOME": "results/rerun-1/nocache/torch",
+  "MPLCONFIGDIR": "results/rerun-1/nocache/mpl"
+ },
+ "uv_lock_sha256": "34394949581c43c4869720c6c60918d50bbabfd5966545fe1e65e5bd8eec8bfc",
+ "seal_problems": [],
+ "returncodes": {
+  "siren-astronaut-s0": 0,
+  "siren_folded-astronaut-s0": 0,
+  "relu_pe-astronaut-s0": 0,
+  "siren-brick-s0": 0,
+  "siren_folded-brick-s0": 0,
+  "relu_pe-brick-s0": 0,
+  "siren-cell-s0": 0,
+  "siren_folded-cell-s0": 0,
+  "relu_pe-cell-s0": 0,
+  "siren-chelsea-s0": 0,
+  "siren_folded-chelsea-s0": 0,
+  "relu_pe-chelsea-s0": 0,
+  "siren-coffee-s0": 0,
+  "siren_folded-coffee-s0": 0,
+  "relu_pe-coffee-s0": 0,
+  "siren-grass-s0": 0,
+  "siren_folded-grass-s0": 0,
+  "relu_pe-grass-s0": 0,
+  "siren-gravel-s0": 0,
+  "siren_folded-gravel-s0": 0,
+  "relu_pe-gravel-s0": 0,
+  "siren_folded_x30-astronaut-s0": 0
+ },
+ "files_left_in_nocache": []
+}

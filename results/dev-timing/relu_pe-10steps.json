@@ -1,0 +1,23 @@
+{
+ "arm": "relu_pe",
+ "image": "camera",
+ "seed": 0,
+ "lr": 0.0001,
+ "steps": 10,
+ "side": 256,
+ "seconds": 6.0,
+ "threads": 10,
+ "torch": "2.15.0",
+ "python": "3.11.15",
+ "final_psnr": 11.850436431552785,
+ "curve": [
+  {
+   "step": 0,
+   "psnr": 8.926617111291895
+  },
+  {
+   "step": 10,
+   "psnr": 11.850436431552785
+  }
+ ]
+}

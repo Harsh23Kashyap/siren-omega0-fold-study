@@ -1,0 +1,32 @@
+{
+ "pairs": [
+  {"name": "light: ink text on paper", "fg": "#1f2326", "bg": "#f2f3f1", "kind": "text"},
+  {"name": "light: secondary text on paper", "fg": "#454c52", "bg": "#f2f3f1", "kind": "text"},
+  {"name": "light: muted text on paper", "fg": "#545c62", "bg": "#f2f3f1", "kind": "text"},
+  {"name": "light: ink text on panel", "fg": "#1f2326", "bg": "#e6e8e4", "kind": "text"},
+  {"name": "light: muted text on panel", "fg": "#545c62", "bg": "#e6e8e4", "kind": "text"},
+  {"name": "light: accent text on paper", "fg": "#844649", "bg": "#f2f3f1", "kind": "text"},
+  {"name": "light: accent text on panel", "fg": "#844649", "bg": "#e6e8e4", "kind": "text"},
+  {"name": "light: paper text on ink button", "fg": "#f2f3f1", "bg": "#1f2326", "kind": "text"},
+  {"name": "light: folded SIREN line on paper", "fg": "#a86464", "bg": "#f2f3f1", "kind": "ui"},
+  {"name": "light: folded SIREN line on panel", "fg": "#a86464", "bg": "#e6e8e4", "kind": "ui"},
+  {"name": "light: ReLU P.E. line on paper", "fg": "#6b7379", "bg": "#f2f3f1", "kind": "ui"},
+  {"name": "light: SIREN line on paper", "fg": "#1f2326", "bg": "#f2f3f1", "kind": "ui"},
+  {"name": "light: control border on paper", "fg": "#7a8288", "bg": "#f2f3f1", "kind": "ui"},
+  {"name": "light: focus ring on paper", "fg": "#844649", "bg": "#f2f3f1", "kind": "ui"},
+  {"name": "dark: text on night", "fg": "#e6e8e4", "bg": "#171a1c", "kind": "text"},
+  {"name": "dark: secondary text on night", "fg": "#b8bec2", "bg": "#171a1c", "kind": "text"},
+  {"name": "dark: muted text on night", "fg": "#9aa2a7", "bg": "#171a1c", "kind": "text"},
+  {"name": "dark: text on panel", "fg": "#e6e8e4", "bg": "#22272a", "kind": "text"},
+  {"name": "dark: muted text on panel", "fg": "#9aa2a7", "bg": "#22272a", "kind": "text"},
+  {"name": "dark: accent text on night", "fg": "#dca7a6", "bg": "#171a1c", "kind": "text"},
+  {"name": "dark: accent text on panel", "fg": "#dca7a6", "bg": "#22272a", "kind": "text"},
+  {"name": "dark: night text on light button", "fg": "#171a1c", "bg": "#e6e8e4", "kind": "text"},
+  {"name": "dark: folded SIREN line on night", "fg": "#d18d8c", "bg": "#171a1c", "kind": "ui"},
+  {"name": "dark: folded SIREN line on panel", "fg": "#d18d8c", "bg": "#22272a", "kind": "ui"},
+  {"name": "dark: ReLU P.E. line on night", "fg": "#8c959b", "bg": "#171a1c", "kind": "ui"},
+  {"name": "dark: SIREN line on night", "fg": "#e6e8e4", "bg": "#171a1c", "kind": "ui"},
+  {"name": "dark: control border on night", "fg": "#7d868c", "bg": "#171a1c", "kind": "ui"},
+  {"name": "dark: focus ring on night", "fg": "#dca7a6", "bg": "#171a1c", "kind": "ui"}
+ ]
+}

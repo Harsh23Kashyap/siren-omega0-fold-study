@@ -1,0 +1,266 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension-run.json": "aff03f1f76354f6b5c220c19d04a216065f578dfdb6bed3a82cf70c7f2133b81",
+  "results/extension/progress.jsonl": "075b5fbd5d1a594a8e9b9b8d6ab147c69c069662fd4089eeb4313b83920e6829",
+  "results/extension/relu_pe-astronaut-s0.json": "f0a7fc930589a16e70cfb3a26ce8cfcc97ad7f85c80b511489c88f740368ad9f",
+  "results/extension/relu_pe-astronaut-s0.receipt.json.gz": "6206bb7715889d9cb0966c80107b049e3b8c8c5cf25b5df1bc69342499f75cfc",
+  "results/extension/relu_pe-brick-s0.json": "b3ddc8f08743be261193a3d657a6bfeb999aeec36e1b5e0e7ca2d2a68fad25e9",
+  "results/extension/relu_pe-brick-s0.receipt.json.gz": "fb3eedab81ac62cbe9b094e6567bbce31d2f318152a17d9e89fe55a3ee8f5e18",
+  "results/extension/relu_pe-cell-s0.json": "24ef9670eeb24d014d66f28dd0a4829b3cfa4efeb92823af903fcb7d6af043fa",
+  "results/extension/relu_pe-cell-s0.receipt.json.gz": "88ac099d2f961eb61d776c5134a844954fb677b3b0948be71d3b6e97c7a3ad93",
+  "results/extension/relu_pe-chelsea-s0.json": "6b9492c8604608be24cf716f1afeb6c9c3ee204b037aae089b6d48f0e4b2ec6d",
+  "results/extension/relu_pe-chelsea-s0.receipt.json.gz": "ca46cbe5d8185a287c4d9621b78a851ab0f50377775987e8ec3fd12bc150ab53",
+  "results/extension/relu_pe-coffee-s0.json": "21c0c1b1858d2769f1531e625334d8570618c420f807badb55398eb15924fc50",
+  "results/extension/relu_pe-coffee-s0.receipt.json.gz": "5e29c2882855e9dac6e07c1e4a0c2f8be30f1b83e33c87c29a35472e0f9e69d3",
+  "results/extension/relu_pe-grass-s0.json": "bd3cf51dff44104d229f3004eb32c5cfaa9bcdf4a609164d0b7725c1567ea603",
+  "results/extension/relu_pe-grass-s0.receipt.json.gz": "16f10f7322df976ecb93510d22fcad2dee41b444c40105be7af4c9d3aaa6daab",
+  "results/extension/relu_pe-gravel-s0.json": "6e6a8b27f99c79a7911551f946b25dc4a9193a3c853621cfd62adeb0255ca4de",
+  "results/extension/relu_pe-gravel-s0.receipt.json.gz": "07e0dfa7f0e82eb3e7e12eb3574d4a40a21a0a99d52708242592850adee1c216",
+  "results/extension/siren-astronaut-s0.json": "d0742fb0dc1f627ab9a81f7cd3fc960296462e1bd7e7cc4338085ca9d1b2dffa",
+  "results/extension/siren-astronaut-s0.receipt.json.gz": "a4ccdf4fceb8223ce0cde4207d8cd0b521d314955cf9dcef69c810beab0cbf88",
+  "results/extension/siren-brick-s0.json": "fdc6b103509207c404a05ccfb95dae3d441ab826176fff0955e3724157c9945c",
+  "results/extension/siren-brick-s0.receipt.json.gz": "82e8d7fd0377b3b6563cb1071acbd8704c1f9a9bd45301452ca3843ac481b296",
+  "results/extension/siren-cell-s0.json": "8dfd887ba75a33715d68e82266ff4d6795e7804eb41590d45d98f4cc37d659ff",
+  "results/extension/siren-cell-s0.receipt.json.gz": "c30c2041b63d8db9cc2c3f903a4f98b529f33c83d65227756ec74d478b6ecf11",
+  "results/extension/siren-chelsea-s0.json": "1e006828a34df341c3838fcf789d98b3a3870c32f17200f61ce3efc5dff65e68",
+  "results/extension/siren-chelsea-s0.receipt.json.gz": "603c05ac17f79a01667e7e51721237c105a4ba7856b296b9116f22dfa4d8f64b",
+  "results/extension/siren-coffee-s0.json": "8e8d2f88d12fcc66ce90e493f43085924b16789b0237c4cd076a86b96398bcc6",
+  "results/extension/siren-coffee-s0.receipt.json.gz": "8c6c5eb331a52c5ad8a3797b7654479f22c488c3f0327fd5dfeb79f69a0fb456",
+  "results/extension/siren-grass-s0.json": "d1546a1e4d369e21930455e488a6a7262d6226eb00a30cad6d70868a8b114601",
+  "results/extension/siren-grass-s0.receipt.json.gz": "ce35e9fac50209ff893b717b7ec48532b079856bebae0162ab66d48bae49306d",
+  "results/extension/siren-gravel-s0.json": "3d2016f2e24d19c97da70053342b334ce19a216b06f955c2f61ef38d55f6f827",
+  "results/extension/siren-gravel-s0.receipt.json.gz": "061611f613cc7d105def823903b349794a19b5d72f587f8bb249f1b08a09e81e",
+  "results/extension/siren_folded-astronaut-s0.json": "e78e7c03e01a31e8e059da9e1f596af11cccc253b35ed1849a734c8589113948",
+  "results/extension/siren_folded-astronaut-s0.receipt.json.gz": "9721ee344bf2cf2db4277fbd1101152c8fbccf7ebefef2e8e6fd8c61aba2ce06",
+  "results/extension/siren_folded-brick-s0.json": "2a2636caf93fe3c4d616aee1011a9624685badc14dc2281bf4ad8cb9e94a8a09",
+  "results/extension/siren_folded-brick-s0.receipt.json.gz": "015ede9b2b8215f63c14ee7d68a1127108b7b113a5e9eca626b45db60244089b",
+  "results/extension/siren_folded-cell-s0.json": "665bfdd66cb053cd6f5a906ca88fe785ba769002c1c19b6b795dab4c020680e3",
+  "results/extension/siren_folded-cell-s0.receipt.json.gz": "88c56a0533f493bc4c9d64573175d0463a4c7a609761f2ec3dc4416e9ae3ad5b",
+  "results/extension/siren_folded-chelsea-s0.json": "67a4debfa273e75e05d03785c10ed0ae634ad3119641b0d28badcd096c260a69",
+  "results/extension/siren_folded-chelsea-s0.receipt.json.gz": "925e01513d94cf94b246261b2ee3c7acae35ae34e43af5e60ba053db2a0e693f",
+  "results/extension/siren_folded-coffee-s0.json": "e9d0d921413a9d5bd2d2c7e34ccd775a5fa1404212b70402987da334cb8ba190",
+  "results/extension/siren_folded-coffee-s0.receipt.json.gz": "648e434b5611541dafffe58f550348311f71a2acebcaf2a1e86567f769ce50c9",
+  "results/extension/siren_folded-grass-s0.json": "f9695be2baecc3f7fe5b3d249bd0cb3744b7cf6f6c288c6233c3c46a60d47449",
+  "results/extension/siren_folded-grass-s0.receipt.json.gz": "b3d08aec481233b38ef9502b01ab0c532af4be8144da69a7bf37589305db0d4c",
+  "results/extension/siren_folded-gravel-s0.json": "6bfd60f9fa1588d11578770c6809413e04f1204e42cce1aed6c445d563c12d0f",
+  "results/extension/siren_folded-gravel-s0.receipt.json.gz": "f2a11ebbe257d1ed49f63dd0608200f4b649d525f68b7c1366473c9864010014",
+  "results/extension/siren_folded_x30-astronaut-s0.json": "84ef07b36d75ee276c6104f6ec64e63d7e6df52a631efcf52e35754aaa40e8f1",
+  "results/extension/siren_folded_x30-astronaut-s0.receipt.json.gz": "843aeac697444384bb06829c1ee6475a7fb0f4c251e5681b4395762d461cdd6c",
+  "results/extension/summary.json": "51c437878edc67eea5afa7e6cc0f042909c2c099cb2a3d28a8bd20eedc6dc88f",
+  "results/freeze.json": "e3cd41d3e99950afc62551933d2a9f6cda259e2f074db2ecbaba8cbc78fc7526"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "membership: exactly the 22 planned fit files",
+   "ok": true,
+   "detail": "22 files; missing []; extra []"
+  },
+  {
+   "name": "split: cohort is the 7 registered images, no development-slice image",
+   "ok": true,
+   "detail": "images ['astronaut', 'brick', 'cell', 'chelsea', 'coffee', 'grass', 'gravel']"
+  },
+  {
+   "name": "identity: arm, image, seed, lr, steps and side in each file match its name and PROTOCOL.md",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "curves: steps 0 to 500 every 50, finite PSNR >= 0 (clip to [0, 1], data range 1), final_psnr is the step-500 point",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "receipts: exit 0, arguments match the file, printed final_psnr equals the file value",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "order: progress lines follow the plan order, one per fit, all exit 0",
+   "ok": true,
+   "detail": "22 lines"
+  },
+  {
+   "name": "recompute: endpoint computable from raw files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "exclusion rule: no image has a SIREN gap under 1 dB",
+   "ok": true,
+   "detail": "excluded []"
+  },
+  {
+   "name": "summary per-image PSNR, gap and r equal the recomputed values (1e-12)",
+   "ok": true,
+   "detail": "differ []"
+  },
+  {
+   "name": "summary mean r, SD and 95 percent t-interval match (t quantile computed here without scipy, 1e-6)",
+   "ok": true,
+   "detail": "mean 0.144107 sd 0.214482 ci [-0.054256, 0.342469]"
+  },
+  {
+   "name": "summary counts: n images, excluded, below and above one half, missing",
+   "ok": true,
+   "detail": "n 7, excluded 0, below 6, above 1"
+  },
+  {
+   "name": "summary call equals the call rules applied in protocol order",
+   "ok": true,
+   "detail": "call supported"
+  },
+  {
+   "name": "mechanism check: |x30 - siren| on astronaut within 1 dB, matches summary",
+   "ok": true,
+   "detail": "diff 0.2161 dB"
+  },
+  {
+   "name": "run record: lists the 23 outputs, 22 receipts, exit 0",
+   "ok": true,
+   "detail": "23 outputs listed"
+  },
+  {
+   "name": "hash: runner's original record bytes match the sha256 kept in extension-run.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash: the 8 sealed files still match results/freeze.json",
+   "ok": true,
+   "detail": "changed []"
+  },
+  {
+   "name": "reported numbers in the stage-9 notes match the recompute at their printed rounding",
+   "ok": true,
+   "detail": "differ []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two progress lines",
+   "rejected": true,
+   "failed_checks": [
+    "order: progress lines follow the plan order, one per fit, all exit 0"
+   ]
+  },
+  {
+   "name": "reorder: swap SIREN step-500 scores between chelsea and coffee",
+   "rejected": true,
+   "failed_checks": [
+    "receipts: exit 0, arguments match the file, printed final_psnr equals the file value",
+    "summary per-image PSNR, gap and r equal the recomputed values (1e-12)",
+    "summary mean r, SD and 95 percent t-interval match (t quantile computed here without scipy, 1e-6)",
+    "reported numbers in the stage-9 notes match the recompute at their printed rounding"
+   ]
+  },
+  {
+   "name": "score change: folded SIREN on cell +0.5 dB in the result file",
+   "rejected": true,
+   "failed_checks": [
+    "receipts: exit 0, arguments match the file, printed final_psnr equals the file value",
+    "summary per-image PSNR, gap and r equal the recomputed values (1e-12)",
+    "summary mean r, SD and 95 percent t-interval match (t quantile computed here without scipy, 1e-6)",
+    "reported numbers in the stage-9 notes match the recompute at their printed rounding"
+   ]
+  },
+  {
+   "name": "membership change: drop gravel (all three arms)",
+   "rejected": true,
+   "failed_checks": [
+    "membership: exactly the 22 planned fit files",
+    "split: cohort is the 7 registered images, no development-slice image",
+    "recompute: endpoint computable from raw files"
+   ]
+  },
+  {
+   "name": "membership change: add the development image camera",
+   "rejected": true,
+   "failed_checks": [
+    "membership: exactly the 22 planned fit files",
+    "split: cohort is the 7 registered images, no development-slice image",
+    "receipts: exit 0, arguments match the file, printed final_psnr equals the file value",
+    "recompute: endpoint computable from raw files"
+   ]
+  },
+  {
+   "name": "label flip: swap the siren and relu_pe files on brick",
+   "rejected": true,
+   "failed_checks": [
+    "identity: arm, image, seed, lr, steps and side in each file match its name and PROTOCOL.md",
+    "receipts: exit 0, arguments match the file, printed final_psnr equals the file value",
+    "exclusion rule: no image has a SIREN gap under 1 dB",
+    "summary per-image PSNR, gap and r equal the recomputed values (1e-12)",
+    "summary mean r, SD and 95 percent t-interval match (t quantile computed here without scipy, 1e-6)",
+    "summary counts: n images, excluded, below and above one half, missing",
+    "summary call equals the call rules applied in protocol order",
+    "reported numbers in the stage-9 notes match the recompute at their printed rounding"
+   ]
+  },
+  {
+   "name": "label flip: grass siren_folded file relabelled siren",
+   "rejected": true,
+   "failed_checks": [
+    "identity: arm, image, seed, lr, steps and side in each file match its name and PROTOCOL.md"
+   ]
+  },
+  {
+   "name": "label flip: summary call supported changed to refuted",
+   "rejected": true,
+   "failed_checks": [
+    "summary call equals the call rules applied in protocol order"
+   ]
+  },
+  {
+   "name": "NaN planted in one curve point",
+   "rejected": true,
+   "failed_checks": [
+    "curves: steps 0 to 500 every 50, finite PSNR >= 0 (clip to [0, 1], data range 1), final_psnr is the step-500 point"
+   ]
+  },
+  {
+   "name": "hash: one sealed file's digest altered",
+   "rejected": true,
+   "failed_checks": [
+    "hash: the 8 sealed files still match results/freeze.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.14410684692069697,
+  "ci95": [
+   -0.054255593841524674,
+   0.3424692876829186
+  ],
+  "sd_r": 0.21448164855920132,
+  "half_width": 0.19836244076222165,
+  "t_quantile_0975_df6": 2.4469118511449697,
+  "n_images": 7,
+  "n_excluded": 0,
+  "below_half": 6,
+  "above_half": 1,
+  "folded_above_relu": 6,
+  "call": "supported",
+  "mechanism_check": {
+   "x30_psnr": 42.33822065917337,
+   "abs_diff_db": 0.21605427069934535,
+   "passed": true
+  },
+  "r_per_image": {
+   "astronaut": -0.018338034042982204,
+   "brick": 0.042044749928515285,
+   "cell": 0.5992696787353583,
+   "chelsea": 0.20508487992455368,
+   "coffee": 0.12939305206476104,
+   "grass": 0.021423668997138,
+   "gravel": 0.029869932837534734
+  }
+ },
+ "not_checked": [
+  "PSNR from pixels: the fit files store PSNR values, not predictions, so the clip-to-[0, 1], data-range-1 PSNR is checked only for range and for agreement between file, curve and receipt",
+  "secondary measures r at steps 100 and 250"
+ ]
+}

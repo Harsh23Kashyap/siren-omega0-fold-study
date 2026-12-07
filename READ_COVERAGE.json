@@ -1,0 +1,61 @@
+{
+  "paper": {
+    "title": "Implicit Neural Representations with Periodic Activation Functions",
+    "version": "arXiv 2006.09661v1",
+    "url": "https://arxiv.org/abs/2006.09661v1",
+    "pdf_sha256": "35e460d4bbf083d63291fc4d04e0bf7eff545e7dc4dc608dad6326af00f25286"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work (page 2, read as a page image)",
+    "3 Formulation, including 3.1 Periodic Activations for Implicit Neural Representations ('A simple example: fitting an image') and 3.2 Distribution of activations, frequencies, and a principled initialization scheme",
+    "5 Discussion and Conclusion",
+    "Broader Impact",
+    "Supplement 6 image fitting text and Figure 6",
+    "Supplement 6.4 Implementation and Reproducibility Details: Architectures and Hyperparameters for image fitting"
+  ],
+  "pages_total": 35,
+  "pages_read": 7,
+  "pages_read_list": [1, 2, 3, 4, 9, 25, 26],
+  "pages_skimmed": 28,
+  "skim_note": "Pages 5 to 8 (Poisson, SDF, Helmholtz and wave, hypernetwork experiments), 10 to 11 (references), 12 to 24 and 27 to 35 (supplement: initialization proofs, other experiments, references) were searched in the LaTeX source for hyperparameters and runtimes only. Nothing is claimed from them.",
+  "figures_total": 19,
+  "figures_inspected": [
+    "Main Figure 1 (page 3): image-fitting comparison of ReLU, Tanh, ReLU P.E., RBF-ReLU and SIREN with gradients, Laplacians and PSNR-versus-iteration curves (full run and first 500 iterations), rendered from figures/representation_figure.pdf at 110 dpi",
+    "Supplement Figure 6 (page 25): image-fitting comparison with Softplus, ELU, SELU, ReLU P.E. (L=4) and SIREN, inspected as a rendered page image"
+  ],
+  "tables_total": 5,
+  "tables_note": "No table reports image-fitting numbers; Figure 1's PSNR curves are the only quantitative evidence for the reproduced result.",
+  "code": {
+    "repo": "https://github.com/vsitzmann/siren",
+    "commit": "4df34baee3f0f9c8f351630992c1fe1f69114b5f",
+    "license": "MIT",
+    "files_read": [
+      {"path": "explore_siren.ipynb (code cells 1, 3, 5, 7, 9, 11, 13)", "lines": 193},
+      {"path": "modules.py (lines 37-75, 119-160, 222-262, 620-640)", "lines": 143},
+      {"path": "dataio.py (class Camera, lines 463-477)", "lines": 15},
+      {"path": "experiment_scripts/train_img.py", "lines": 62},
+      {"path": "LICENSE", "lines": 21}
+    ]
+  },
+  "excluded": [
+    {"path": "torchmeta/", "reason": "vendored library used by the hypernetwork experiments, not on the image-fitting path"},
+    {"path": "meta_modules.py", "reason": "hypernetwork experiments only"},
+    {"path": "training.py", "reason": "the notebook's own training loop replaces it for image fitting"},
+    {"path": "loss_functions.py", "reason": "the notebook computes the mean squared error inline"},
+    {"path": "utils.py", "reason": "summary and plotting helpers; the PSNR computation inside it was not read (see open questions)"},
+    {"path": "sdf_meshing.py, diff_operators.py, make_figures.py", "reason": "other experiments or figure scripts; the notebook defines its own gradient and Laplacian"},
+    {"path": "experiment_scripts/ (all but train_img.py)", "reason": "other experiments"},
+    {"path": "environment.yml", "reason": "searched only for the pinned python, pytorch, torchvision and scikit-image versions"}
+  ],
+  "open_questions": [
+    "Which image and resolution produced Figure 1? environment.yml pins scikit-image 0.16.2, which shipped the earlier camera photograph; train_img.py fits 512 by 512; the notebook fits 256 by 256; the caption states neither.",
+    "Which positional-encoding setting made the ReLU P.E. curve? Supplement Figure 6 says L=4, the Architectures paragraph says frequencies 2^i pi for 0 <= i < L=7, and PosEncodingNeRF picks L by a Nyquist rule (7 at 512 pixels, 6 at 256 pixels).",
+    "How is PSNR computed? The notebook normalizes pixels to [-1, 1]; the data range used for PSNR was not read in utils.py, and it shifts absolute values.",
+    "Figure 1 shows one run per architecture with no seeds or spread; how much does the 500-iteration gap vary across seeds?",
+    "All architectures use learning rate 1e-4 and the supplement says hyperparameters 'were not rigorously optimized'; would a tuned baseline learning rate close the gap at 500 iterations?",
+    "Measured CPU step time on this laptop is unknown; the 2 to 7 minutes per 500 steps in SELECTION.md is a FLOP-count estimate."
+  ]
+}

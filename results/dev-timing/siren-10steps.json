@@ -1,0 +1,23 @@
+{
+ "arm": "siren",
+ "image": "camera",
+ "seed": 0,
+ "lr": 0.0001,
+ "steps": 10,
+ "side": 256,
+ "seconds": 15.11,
+ "threads": 10,
+ "torch": "2.15.0",
+ "python": "3.11.15",
+ "final_psnr": 19.583841815888402,
+ "curve": [
+  {
+   "step": 0,
+   "psnr": 10.899907451638667
+  },
+  {
+   "step": 10,
+   "psnr": 19.583841815888402
+  }
+ ]
+}

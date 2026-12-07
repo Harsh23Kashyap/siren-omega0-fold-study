@@ -1,0 +1,83 @@
+{
+ "label": "clean rerun",
+ "environment": "the sealed environment/.venv (Python 3.11.15, torch 2.15.0, uv.lock as sealed), no rebuild; python -B with PYTHONDONTWRITEBYTECODE=1 and an empty PYTHONPYCACHEPREFIX, so no bytecode was read or written; XDG_CACHE_HOME, TORCH_HOME and MPLCONFIGDIR pointed at empty folders",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 python3 -B -m prt heavy -- ./environment/.venv/bin/python -B ./scripts/rerun_extension.py results/rerun-1",
+  "python3 -B validate/compare_rerun.py results/rerun-1"
+ ],
+ "rerun_dir": "results/rerun-1",
+ "started": "2026-12-02T03:00:53+0530",
+ "finished": "2026-12-02T03:18:02+0530",
+ "fits": "22 of 22",
+ "compared": [
+  "relu_pe-astronaut-s0.final_psnr",
+  "relu_pe-brick-s0.final_psnr",
+  "relu_pe-cell-s0.final_psnr",
+  "relu_pe-chelsea-s0.final_psnr",
+  "relu_pe-coffee-s0.final_psnr",
+  "relu_pe-grass-s0.final_psnr",
+  "relu_pe-gravel-s0.final_psnr",
+  "siren-astronaut-s0.final_psnr",
+  "siren-brick-s0.final_psnr",
+  "siren-cell-s0.final_psnr",
+  "siren-chelsea-s0.final_psnr",
+  "siren-coffee-s0.final_psnr",
+  "siren-grass-s0.final_psnr",
+  "siren-gravel-s0.final_psnr",
+  "siren_folded-astronaut-s0.final_psnr",
+  "siren_folded-brick-s0.final_psnr",
+  "siren_folded-cell-s0.final_psnr",
+  "siren_folded-chelsea-s0.final_psnr",
+  "siren_folded-coffee-s0.final_psnr",
+  "siren_folded-grass-s0.final_psnr",
+  "siren_folded-gravel-s0.final_psnr",
+  "siren_folded_x30-astronaut-s0.final_psnr",
+  "<fit>.arm (exact)",
+  "<fit>.image (exact)",
+  "<fit>.seed (exact)",
+  "<fit>.lr (exact)",
+  "<fit>.steps (exact)",
+  "<fit>.side (exact)",
+  "<fit>.threads (exact)",
+  "<fit>.torch (exact)",
+  "<fit>.python (exact)",
+  "mean_r",
+  "call",
+  "mechanism_check.passed"
+ ],
+ "excluded_fields": [
+  "seconds (fit and receipt)",
+  "progress at timestamps",
+  "receipt cmd (adds -B, new output path)"
+ ],
+ "tolerances": {
+  "final_psnr_db": 0.1,
+  "mean_r": 0.02,
+  "call": "unchanged"
+ },
+ "matched": true,
+ "differences": [],
+ "detail": {
+  "final_psnr_bitwise_equal": "22 of 22",
+  "max_abs_final_psnr_diff_db": 0.0,
+  "max_abs_curve_psnr_diff_db": 0.0,
+  "first": {
+   "mean_r": 0.14410684692069697,
+   "ci95": [
+    -0.054255593841524674,
+    0.3424692876829186
+   ],
+   "call": "supported"
+  },
+  "rerun": {
+   "mean_r": 0.14410684692069697,
+   "ci95": [
+    -0.054255593841524674,
+    0.3424692876829186
+   ],
+   "call": "supported",
+   "mechanism_abs_diff_db": 0.21605427069934535
+  },
+  "rerun_integrity_checks": "8 of 8 passed"
+ }
+}
