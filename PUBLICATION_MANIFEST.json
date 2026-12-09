@@ -147,8 +147,8 @@
   "website/dist/assets/main-Dhwyf2Hv.css": "9d2063b3a98e459db95646d10438b2a6e6748cd2ec8225fc3388ae8f40e75ea8",
   "website/dist/assets/main-DoPp_qrB.js": "76f3525420e8b3d7c662152a57021182731be92e4e5579ed0ab4ed5768b3ad46",
   "website/dist/data.json": "1c85d77fb28bcf4651833523cfb142797fb8b89c04baa3e489ae952555d8b4fa",
-  "website/dist/index.html": "a5d80f43f671bcce52b9399b877a2b04978863c771f38e803e1c75cf9e27857f",
-  "website/index.html": "ba79027f5b8dd509d0eaaf7d43f8d3a33963f4321ee9950dba9f0d3773589c5c",
+  "website/dist/index.html": "cd06cc9ae3c5e83386839e5dc80f74aa220ed8bac6c5e31bed767c5ff03363eb",
+  "website/index.html": "e3935a5bf0903aca48d50df2bfeaa6b00298f86810bccd5b0472bde8262f7fe9",
   "website/package-lock.json": "2eb9bf10d8771b59f20941cc9eb16c4ed5cf724efdfff29933cd8a633bd87e12",
   "website/package.json": "b5773b3f9b5a197f1ffd5c5bd3c91c7907052cd5421623dee36b83d7c2d2af10",
   "website/palette.json": "1be96b70ae4b108fbc278d512e5b2cda67243e5818dba24223247a1c9b9be54d",
@@ -163,5 +163,5 @@
   "website/src/site.css": "df6a41ae02c1e8e74867c76bf5e96eaa36d1bb23f99857940ab2f5df412132c6",
   "website/tools/check_export.py": "2e7e5eeced6474b11876bec277a05fc31e51437533228a300dac7602dd4b0c74",
   "website/tsconfig.json": "24d472718df07f65d8cbebe7ea2462276ec309992bf73570b922a7dbab8576d9",
-  "website/vite.config.ts": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb"
+  "website/vite.config.ts": "1b9b45f1d4f34b01959aae1a3e6251ccc27cda4a31690a8ec45362c7630859c9"
 }

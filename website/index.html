@@ -70,7 +70,7 @@
       <div class="halves">
       <section class="half" aria-labelledby="paper-title">
         <h2 id="paper-title">The paper: SIREN, NeurIPS 2020</h2>
-        <p><strong>What it set out to do.</strong> A network that maps a coordinate to a value, such as a pixel position to its intensity, can store an image, an audio clip, a video or a 3D shape as a continuous function. The paper argues that with ReLU activations such networks miss fine detail and represent derivatives poorly, and proposes sine activations instead.</p>
+        <p><strong>Research question.</strong> A network that maps a coordinate to a value, such as a pixel position to its intensity, can store an image, an audio clip, a video or a 3D shape as a continuous function. The paper argues that with ReLU activations such networks miss fine detail and represent derivatives poorly, and proposes sine activations instead.</p>
         <p><strong>The method in plain terms.</strong> Each layer computes sin(30 × (Wx + b)). The factor, called omega_0, makes the first layer's sines span many periods across the input, and the weights are drawn from a range chosen so the activations keep the same spread from layer to layer. In Figure 1 the authors fit a photograph and plot PSNR against training iterations for SIREN and four ReLU or Tanh baselines, all trained with Adam at learning rate 1e-4.</p>
         <h3>What the paper's supplement says about omega_0</h3>
         <div class="claim" data-claim="C12"></div>
