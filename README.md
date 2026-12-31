@@ -2,6 +2,9 @@
 
 An independent study of "Implicit Neural Representations with Periodic Activation Functions" (Sitzmann, Martel, Bergman, Lindell and Wetzstein, NeurIPS 2020, arXiv 2006.09661); not affiliated with or endorsed by its authors.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/siren-omega0-fold-study/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/siren-omega0-fold-study)
+
 Built by Harsh Kashyap.
 
 ## The question

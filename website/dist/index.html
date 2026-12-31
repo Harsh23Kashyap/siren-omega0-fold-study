@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>SIREN and its factor of 30: an independent study</title>
   <meta name="description" content="How much of SIREN's early lead over ReLU P.E. is left when the factor omega_0 moves into the stored weights">
@@ -15,14 +14,14 @@
   <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="error" hidden>
-      <p>The saved results could not be loaded. The page needs its data file, data.json, next to it.</p>
+      <p>The saved results could not load. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app" hidden>
       <div class="first">
         <section class="lede" aria-labelledby="title">
           <p class="kicker">An independent study of SIREN (Sitzmann, Martel, Bergman, Lindell and Wetzstein, NeurIPS 2020)</p>
-          <h1 id="title">How much of SIREN's early lead comes from its factor of 30?</h1>
+          <h1 id="title">How much of SIREN’s early lead survives when the frequency factor moves into the weights?</h1>
           <p>SIREN is a network for fitting signals such as images, and each of its layers computes sin(30 × (Wx + b)). In the paper's Figure 1 every network trains with Adam at learning rate 1e-4, and SIREN is far ahead of the ReLU networks by step 500.</p>
           <p>The factor sits in the forward pass, so an Adam step on SIREN's stored weights moves its sine layers 30 times as far as the same step would move them without it. We moved the factor into the stored weights. The network starts as the same function, and each step after that is 30 times smaller in effect.</p>
           <div class="result">
@@ -139,5 +138,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of Implicit Neural Representations with Periodic Activation Functions (SIREN); not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/siren-omega0-fold-study">Source and supplied research evidence</a></p></body>
+</body>
 </html>
